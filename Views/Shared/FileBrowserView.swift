@@ -174,8 +174,12 @@ struct FileBrowserView: View {
                     }
                     .contextMenu {
                         Button(action: {
+#if os(macOS)
                             NSPasteboard.general.clearContents()
                             NSPasteboard.general.setString(file.name, forType: .string)
+#else
+                            UIPasteboard.general.string = file.name
+#endif
                         }) {
                             Label("Copy Name", systemImage: "doc.on.doc")
                         }
@@ -324,8 +328,12 @@ struct FileBrowserView: View {
                     }
                     .contextMenu {
                         Button(action: {
+#if os(macOS)
                             NSPasteboard.general.clearContents()
                             NSPasteboard.general.setString(file.name, forType: .string)
+#else
+                            UIPasteboard.general.string = file.name
+#endif
                         }) {
                             Label("Copy Name", systemImage: "doc.on.doc")
                         }

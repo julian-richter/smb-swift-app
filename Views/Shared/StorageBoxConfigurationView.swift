@@ -37,5 +37,4 @@ struct StorageBoxConfigurationView: View {
         sambaShare: "share",
         sshPort: 22
     ))
-    .modelContainer(for: StorageBoxCredential.self, inMemory: true)
 }

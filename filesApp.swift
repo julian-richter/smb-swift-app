@@ -16,13 +16,15 @@ struct filesApp: App {
         let schema = Schema([
             StorageBoxCredential.self,
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
-            print("Even in-memory storage failed: \(error)")
-            fatalError("Could not create ModelContainer: \(error)")
+            print("SwiftData error: \(error)")
+            // Fallback to in-memory if persistent storage fails
+            let fallbackConfig = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+            return try! ModelContainer(for: schema, configurations: [fallbackConfig])
         }
     }()
 
